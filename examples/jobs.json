@@ -1,0 +1,5 @@
+[
+  {"id": "farol", "out": "saida/farol.png", "aspect": "16:9", "prompt": "Wide shot of a lighthouse at dawn, soft fog, cinematic, no text."},
+  {"id": "laranja", "out": "saida/laranja.png", "aspect": "4:5", "prompt": "Turn the orange circle of the reference image into a glossy 3D orange on a white table, same color.", "refs": ["ref/circulo.png"]},
+  {"id": "icone", "out": "saida/icone.png", "aspect": "1:1", "quality": "medium", "prompt": "Minimal flat icon of a coffee cup, one color, white background, no text."}
+]

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+examples/saida/
+examples/*.log.jsonl
+_old/
+*.part.png
+.DS_Store
