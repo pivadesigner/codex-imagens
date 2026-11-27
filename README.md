@@ -4,24 +4,6 @@ Skill para o **Claude Code** gerar imagens pelo gerador nativo do **Codex CLI**,
 
 Gera uma imagem ou um lote inteiro em paralelo, com imagens de referência e formato exato.
 
-> Inspirada em [guilhermealvestech/codex-imagegen](https://github.com/guilhermealvestech/codex-imagegen). Esta versão foi reescrita para corrigir os problemas que apareceram no uso diário, principalmente no Windows.
-
-## O que foi corrigido em relação à original
-
-| Problema na original | Como ficou aqui |
-|---|---|
-| No Windows, o sandbox `workspace-write` trava a pasta temporária e o `asset.png` não é salvo (ou a limpeza dá erro) | Roda em `read-only` e lê a imagem direto de `~/.codex/generated_images/<thread>/` (respeita `CODEX_HOME`). A limpeza da pasta temporária nunca derruba a geração |
-| Só procurava o Codex no `PATH` e no app do Mac | Procura `codex`, `codex.cmd`, `codex.exe`, o app do Mac e a pasta do npm no Windows |
-| Prompt com acento quebrava no Windows (codificação cp1252) | Toda a conversa com o Codex é em UTF-8 |
-| Uma imagem por vez, sem lote | `--batch jobs.json` com várias imagens ao mesmo tempo (`--parallel`) |
-| Sem formato | `aspect` (1:1, 2:3, 3:2, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9) com recorte centralizado exato |
-| Referência em WEBP/GIF/BMP falhava | Converte para PNG antes de anexar |
-| Falha temporária encerrava tudo | Até 3 tentativas por imagem, com espera crescente, e tempo limite de 15 min |
-| Bateu o limite do plano e o lote seguia errando | Para o lote na hora, avisa e sai com código `2`. Ao rodar de novo, pula o que já foi feito |
-| Recusa da moderação aparecia como erro genérico | Mensagem própria, sem repetir a tentativa à toa |
-| Arquivo já existente bloqueava a geração | Pula por padrão. `--overwrite` gera de novo e guarda a versão antiga em `_old/` |
-| Arquivo pela metade se o processo caísse | Grava num arquivo temporário e só no fim troca pelo nome final |
-
 ## Requisitos
 
 - Python 3.9+
